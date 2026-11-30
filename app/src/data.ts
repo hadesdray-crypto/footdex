@@ -79,7 +79,7 @@ export type Coupe = {
   kicker: string;
   pitch: string;
   tournament: string | null;
-  finals: { when: string; score: string; text: string; source: string }[];
+  finals: { when: string; score: string; text: string; source: string; player?: string }[];
 };
 
 export type QuizQuestion = { id: string; prompt: string; choices: string[]; answer: number; why: string };
@@ -703,4 +703,26 @@ export type InfosMaj = {
 let infosPromise: Promise<InfosMaj | null> | null = null;
 export function loadInfosMaj(): Promise<InfosMaj | null> {
   return (infosPromise ??= fetchJson<InfosMaj>("data/infos-maj.json").catch(() => null));
+}
+
+/** Le dossier Coupe de France de la saison : les tours joués, les qualifiés, la suite. */
+export type CdfMatch = { date: string; home: string; away: string; hn?: string; an?: string; hg?: number; ag?: number; tab?: string | true; qualifie: "home" | "away"; note?: string };
+export type CdfTour = { id: string; nom: string; dates: string; matchs: CdfMatch[]; sources: string; faits: string[]; attente?: string };
+export type CoupeFrance = {
+  edition: string;
+  numero: number;
+  tenant: string;
+  maj: string;
+  intro: string;
+  chemin: { id: string; nom: string; etat: "joue" | "prochain" | "a-venir" }[];
+  prochain?: { titre: string; texte: string; sources: string };
+  tours: CdfTour[];
+  niveaux: [string, string][];
+};
+let cdfPromise: Promise<CoupeFrance | null> | null = null;
+export function loadCoupeFrance(): Promise<CoupeFrance | null> {
+  return (cdfPromise ??= fetchJson<CoupeFrance>("data/coupe-france.json").catch(() => {
+    cdfPromise = null;
+    return null;
+  }));
 }

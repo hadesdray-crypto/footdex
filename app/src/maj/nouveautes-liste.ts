@@ -4,6 +4,18 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 export const NOUVEAUTES: Nouveaute[] = [
   {
     date: "2026-11-30",
+    titre: "La Coupe de France et le Golden Boy arrivent dans l'appli",
+    type: "donnees",
+    points: [
+      "Dans Coupes, la Coupe de France 2026-2027 a son dossier : le chemin jusqu'à la finale, et tous les matchs du 7e tour (89) et du 8e tour (46).",
+      "Les petits clubs qui battent les grands ont une pastille verte « Exploit ». Par exemple, Saint-Dié a battu Metz, et Lannion a sorti Guingamp puis Laval.",
+      "Lundi 30 novembre au soir, on tire au sort les 32es de finale. C'est là que les clubs de Ligue 1 arrivent.",
+      "Nouveau rayon : le Golden Boy, le prix du meilleur joueur de moins de 21 ans. Pau Cubarsí, défenseur de Barcelone, l'a gagné en 2026.",
+      "Tous les gagnants depuis 2003 sont là. Doué, Yamal, Mbappé, Haaland, Bellingham et Messi ont leur carte : touche-la pour voir leur fiche.",
+    ],
+  },
+  {
+    date: "2026-11-30",
     titre: "Mise à jour du lundi : les nouvelles du foot",
     type: "donnees",
     points: [

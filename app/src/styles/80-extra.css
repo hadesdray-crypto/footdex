@@ -814,3 +814,58 @@ body:has(.viewer, .reveal, .majfull) .page .back::after { animation-play-state: 
 @media (prefers-reduced-motion: reduce) { .ges--tourne .ges__balle > * { animation: none; } }
 .geste__etape { all: unset; cursor: pointer; display: block; border-radius: 6px; }
 .geste__etape:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ coupes : emblèmes, Golden Boy, dossier Coupe de France */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.embleme { display: block; width: 100%; height: auto; }
+.coupehero { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; }
+.coupehero .pagetitle { margin: 0; }
+.coupehero__embleme { width: 96px; filter: drop-shadow(0 8px 18px rgba(246, 196, 83, 0.25)); }
+@media (max-width: 420px) { .coupehero { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; } .coupehero__embleme { width: 72px; } }
+.finals--prix .final--recent { background: linear-gradient(135deg, rgba(246, 196, 83, 0.2), rgba(246, 196, 83, 0.04)); border-color: rgba(246, 196, 83, 0.55); }
+.finals--prix .final--recent::before { content: "Le plus récent"; justify-self: start; padding: 2px 10px; border-radius: 999px; background: var(--gold); color: var(--gold-ink); font: 800 12px var(--f-label); text-transform: uppercase; }
+.finals--prix .final--recent .final__score { color: var(--gold-hi); font-size: 38px; }
+.final__fiche { justify-self: start; font-weight: 800; }
+
+.cdf { display: grid; gap: 16px; margin-bottom: 22px; min-width: 0; }
+.cdf-hero { display: block; padding: 18px; border-radius: var(--r-md); color: var(--fg-2);
+  background: linear-gradient(120deg, rgba(37, 99, 235, 0.28), rgba(255, 255, 255, 0.05) 50%, rgba(220, 38, 38, 0.26)); border: 1px solid var(--line); }
+.cdf-hero__embleme { width: 84px; }
+.cdf-hero__titre { font: 900 28px/1.05 var(--f-display); text-transform: uppercase; color: var(--fg); margin: 4px 0 6px; }
+.cdf-chemin { list-style: none; margin: 0; padding: 4px 2px 2px; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.cdf-chemin__etape { flex: 1 0 74px; display: grid; justify-items: center; gap: 6px; position: relative; text-align: center; }
+.cdf-chemin__etape::before { content: ""; position: absolute; top: 15px; left: -50%; width: 100%; height: 3px; background: var(--line-2, rgba(255,255,255,0.2)); z-index: 0; }
+.cdf-chemin__etape:first-child::before { display: none; }
+.cdf-chemin__etape--joue::before, .cdf-chemin__etape--prochain::before { background: var(--gold); }
+.cdf-chemin__point { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; z-index: 1; background: #1a2238; border: 2px solid var(--line-2, rgba(255,255,255,0.2)); color: var(--muted); }
+.cdf-chemin__point svg { width: 16px; height: 16px; }
+.cdf-chemin__etape--joue .cdf-chemin__point { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.cdf-chemin__etape--prochain .cdf-chemin__point { border-color: var(--gold); color: var(--gold-hi); box-shadow: 0 0 0 5px rgba(246, 196, 83, 0.18); animation: cdf-pulse 1.8s ease-in-out infinite; }
+.cdf-chemin__nom { font: 800 12px/1.1 var(--f-label); text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-2); }
+.cdf-chemin__etape--a-venir .cdf-chemin__nom { color: var(--muted); }
+@keyframes cdf-pulse { 50% { box-shadow: 0 0 0 9px rgba(246, 196, 83, 0.05); } }
+@media (prefers-reduced-motion: reduce) { .cdf-chemin__etape--prochain .cdf-chemin__point { animation: none; } }
+.cdf-prochain { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border-radius: var(--r-md); background: rgba(246, 196, 83, 0.1); border: 1px solid rgba(246, 196, 83, 0.4); color: var(--fg-2); }
+.cdf-prochain > svg { width: 26px; height: 26px; color: var(--gold); }
+.cdf-prochain p { margin: 0 0 4px; }
+.cdf-prochain__titre { font: 900 20px/1.1 var(--f-display); text-transform: uppercase; color: var(--gold-hi); }
+.cdf-faits { margin: 12px 0; padding-left: 20px; display: grid; gap: 6px; color: var(--fg-2); }
+.cdf-matchs { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.cdf-match { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); display: grid; gap: 6px; min-width: 0; }
+.cdf-match--exploit { border-color: rgba(52, 211, 153, 0.55); background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), rgba(255, 255, 255, 0.03)); }
+.cdf-match__date { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.cdf-match__badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--pitch); color: var(--pitch-ink); font: 800 12px var(--f-label); text-transform: uppercase; }
+.cdf-match__badge svg { width: 12px; height: 12px; }
+.cdf-match__eq { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center; color: var(--fg-2); }
+.cdf-match__nom { overflow-wrap: anywhere; }
+.cdf-match__eq--gagne { color: var(--fg); font-weight: 800; }
+.cdf-match__buts { font: 900 22px/1 var(--f-display); min-width: 18px; text-align: right; }
+.cdf-match__eq--gagne .cdf-match__buts { color: var(--gold-hi); }
+.cdf-match__tab, .cdf-match__note { margin: 0; font-size: 13px; color: var(--muted); }
+.cdf-match__tab { color: var(--gold-hi); font-weight: 700; }
+.niv { display: inline-grid; place-items: center; min-width: 30px; height: 20px; padding: 0 4px; border-radius: 6px; font: 800 11.5px/1 var(--f-label); letter-spacing: 0.03em; }
+.niv--pro { background: #2563eb; color: #fff; }
+.niv--nat { background: #7c3aed; color: #fff; }
+.niv--reg { background: rgba(255, 255, 255, 0.14); color: var(--fg); }
+.cdf-niveaux { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; color: var(--fg-2); }
+.cdf-niveaux .niv { margin-right: 6px; }

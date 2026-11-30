@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { LuGem, LuGlobe, LuBookMarked, LuCalendarDays, LuExternalLink, LuFilm, LuGraduationCap, LuMessageSquareQuote, LuPlay, LuShieldCheck, LuShirt, LuTrophy, LuZap } from "react-icons/lu";
+import { LuGem, LuGlobe, LuBookMarked, LuCalendarDays, LuExternalLink, LuFilm, LuGraduationCap, LuMessageSquareQuote, LuPlay, LuShieldCheck, LuShirt, LuSparkles, LuStar, LuTrophy, LuZap } from "react-icons/lu";
 import { albumCard } from "../cards";
 import { AILLEURS, BUTS, GESTES, VIDEO_MATCH } from "../videos";
 import { GestesPhilippe } from "../ui/gestes";
@@ -7,6 +7,7 @@ import { Vignette } from "../ui/lecteur";
 import { type Album, loadInfosMaj, loadPeople, loadWiki } from "../data";
 import { BackLink, Chips, Door, Facts, Link, Loading, PageTitle, Section, useLoad } from "../ui/bits";
 import { Tile } from "../ui/cards";
+import { CoupeEmbleme, CoupeFranceDossier } from "./coupe-france";
 import { cx, fmt, fold, longDate, shortDate } from "../util";
 
 // ------------------------------------------------------------------ coupes
@@ -15,11 +16,19 @@ export function Coupes({ album }: { album: Album }) {
   return (
     <div>
       <PageTitle kicker={`${album.coupes.length} rayons`} title="Les coupes">
-        <p>Les coupes et les trophées, avec les dernières finales et la source de chaque ligne.</p>
+        <p>Les coupes et les trophées : la Coupe de France de cette saison tour par tour, les dernières finales, le Ballon d'Or, le Golden Boy, et la source de chaque ligne.</p>
       </PageTitle>
       <div className="doors doors--list">
         {album.coupes.map((c) => (
-          <Door key={c.id} to={{ page: "coupe", id: c.id }} kicker={c.kicker} title={c.title} figure={`${c.finals.length} finale${c.finals.length > 1 ? "s" : ""}`} icon={LuTrophy} />
+          <Door
+            key={c.id}
+            to={{ page: "coupe", id: c.id }}
+            kicker={c.kicker}
+            title={c.title}
+            figure={c.id === "france" ? "Édition 2026-2027 en cours" : c.id === "goldenboy" || c.id === "ballon" ? `${c.finals.length} lauréats` : `${c.finals.length} finale${c.finals.length > 1 ? "s" : ""}`}
+            icon={c.id === "goldenboy" ? LuStar : c.id === "ballon" ? LuSparkles : LuTrophy}
+            tone={c.id === "france" || c.id === "goldenboy" ? "gold" : "glass"}
+          />
         ))}
       </div>
     </div>
@@ -29,22 +38,45 @@ export function Coupes({ album }: { album: Album }) {
 export function CoupePage({ album, id }: { album: Album; id: string }) {
   const c = album.coupes.find((x) => x.id === id);
   if (!c) return <p className="empty">Cette coupe n'est pas dans cette édition.</p>;
+  const prix = c.id === "goldenboy" || c.id === "ballon";
+  const fiches = c.finals
+    .map((f) => (f.player ? album.album.find((p) => p.id === f.player) : undefined))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
   return (
     <div>
       <BackLink to={{ page: "coupes" }} label="Les coupes" />
-      <PageTitle kicker={c.kicker} title={c.title}>
-        <p>{c.pitch}</p>
-      </PageTitle>
-      <ol className="finals">
-        {c.finals.map((f) => (
-          <li key={`${f.when}-${f.score}`} className="final">
+      <header className="coupehero">
+        <CoupeEmbleme id={c.id} className="coupehero__embleme" />
+        <PageTitle kicker={c.kicker} title={c.title}>
+          <p>{c.pitch}</p>
+        </PageTitle>
+      </header>
+      {c.id === "france" ? <CoupeFranceDossier /> : null}
+      {c.id === "france" ? <h2 className="sheet__title">Les dernières finales</h2> : null}
+      <ol className={cx("finals", prix && "finals--prix")}>
+        {c.finals.map((f, i) => (
+          <li key={`${f.when}-${f.score}`} className={cx("final", prix && i === 0 && "final--recent")}>
             <p className="eyebrow">{f.when}</p>
             <p className="final__score">{f.score}</p>
             <p>{f.text}</p>
+            {f.player && album.album.some((p) => p.id === f.player) ? (
+              <Link to={{ page: "fiche", id: f.player }} className="final__fiche">
+                Voir sa fiche
+              </Link>
+            ) : null}
             <p className="muted">Source : {f.source}</p>
           </li>
         ))}
       </ol>
+      {fiches.length > 0 ? (
+        <Section title="Ils sont dans ton album" kicker="Touche une carte pour voir sa fiche">
+          <div className="tiles">
+            {fiches.map((p) => (
+              <Tile key={p.id} to={{ page: "fiche", id: p.id }} card={albumCard(album, p)} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
       {c.tournament ? <p className="note">Tous les matchs de ce tournoi sont aussi dans les scores entre pays (« {c.tournament} »).</p> : null}
     </div>
   );
