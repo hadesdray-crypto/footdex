@@ -729,7 +729,7 @@ export function ballInfo() {
   return ball ? { x: ball.x, y: ball.y, z: ball.z, moving: ball.held || ball.z > 0 || Math.hypot(ball.vx, ball.vy) > 8, held: ball.held } : null;
 }
 
-export function spawnFootballer(look: Look, x: number, y: number, hooks: { onTap: () => void; onMove: (x: number, y: number) => void }): Footballer {
+export function spawnFootballer(look: Look, x: number, y: number, hooks: { onTap: () => void; onMove: (x: number, y: number) => void; onGrab?: (e: PointerEvent) => void }): Footballer {
   pl?.el?.remove();
   const el = document.createElement("div");
   el.className = "fbp";
@@ -743,6 +743,15 @@ export function spawnFootballer(look: Look, x: number, y: number, hooks: { onTap
     e.stopPropagation();
     hooks.onTap();
   });
+  // while he plays, the finger can still grab him (to move him, or to throw him)
+  if (hooks.onGrab) {
+    el.style.touchAction = "none";
+    el.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      hooks.onGrab?.(e);
+    });
+  }
   pl = { look, x, y, dir: 1, vx: 0, vy: 0, phase: 0, act: { k: "idle" }, el, parts, onTap: hooks.onTap, onMove: hooks.onMove };
   wake();
 

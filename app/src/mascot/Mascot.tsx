@@ -258,6 +258,7 @@ export function Mascot({ album, page }: { album: Album; page: string }) {
         window.setTimeout(() => setMenu("main"), 30);
       },
       onMove: (x, y) => setRoam({ x: Math.max(0, x - W / 2), y: Math.max(0, y - H) }),
+      onGrab: (e) => grabFrom(e, actor.x, actor.y),
     });
     fab.style.visibility = "hidden";
     a.cancel = () => {
@@ -296,6 +297,7 @@ export function Mascot({ album, page }: { album: Album; page: string }) {
         window.setTimeout(() => setMenu("main"), 30);
       },
       onMove: (x, y) => setRoam({ x: Math.max(0, x - W / 2), y: Math.max(0, y - H) }),
+      onGrab: (e) => grabFrom(e, actor.x, actor.y),
     });
     fab.style.visibility = "hidden";
     a.cancel = () => {
@@ -521,6 +523,7 @@ export function Mascot({ album, page }: { album: Album; page: string }) {
         window.setTimeout(() => setMenu("main"), 30);
       },
       onMove: () => undefined,
+      onGrab: why === "play" || why === "stolen" ? (e) => grabFrom(e, player.x, player.y) : undefined,
     });
     const finish = () => {
       a.busy = false;
@@ -580,22 +583,34 @@ export function Mascot({ album, page }: { album: Album; page: string }) {
   function down(e: PointerEvent) {
     if (m.anim === "thrown") return;
     act.current.cancel?.();
-    const t = e.currentTarget as HTMLElement;
+    startGesture(e.currentTarget as HTMLElement, e.pointerId, e.clientX, e.clientY, pos);
+  }
+  /** He was walking or playing on the screen: the finger takes him back exactly as in his corner (hold to move him, flick to throw him, tap for his menu). */
+  function grabFrom(e: PointerEvent, x: number, y: number) {
+    const fab = fabRef.current;
+    if (!fab || getMascot().anim === "thrown") return;
+    const at = { x: Math.min(area.r, Math.max(area.l, x - W / 2)), y: Math.min(area.b, Math.max(area.t, y - H + 3)) };
+    act.current.cancel?.();
+    update({ fx: (at.x - area.l) / Math.max(1, area.r - area.l), fy: (at.y - area.t) / Math.max(1, area.b - area.t) });
+    fab.style.visibility = "";
+    startGesture(fab, e.pointerId, e.clientX, e.clientY, at);
+  }
+  function startGesture(t: HTMLElement, pointerId: number, x: number, y: number, from: { x: number; y: number }) {
     try {
-      t.setPointerCapture(e.pointerId);
+      t.setPointerCapture(pointerId);
     } catch {
       /* the gesture still works without capture */
     }
     const s = g.current;
     s.down = true;
     s.mode = "wait";
-    s.sx = e.clientX;
-    s.sy = e.clientY;
-    s.ox = pos.x;
-    s.oy = pos.y;
+    s.sx = x;
+    s.sy = y;
+    s.ox = from.x;
+    s.oy = from.y;
     s.t0 = performance.now();
     s.moved = 0;
-    s.trail = [{ t: s.t0, x: e.clientX, y: e.clientY }];
+    s.trail = [{ t: s.t0, x, y }];
     window.clearTimeout(s.timer);
     s.timer = window.setTimeout(() => {
       if (s.down && s.mode === "wait" && s.moved < 10) {

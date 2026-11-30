@@ -4,6 +4,16 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 export const NOUVEAUTES: Nouveaute[] = [
   {
     date: "2026-11-30",
+    titre: "Version 78 : on peut attraper son personnage quand il se promène",
+    type: "appli",
+    points: [
+      "Quand ton personnage se promène ou joue avec son ballon, tu peux de nouveau l'attraper.",
+      "Reste appuyé dessus pour le déplacer, ou lance-le d'un coup de doigt, comme quand il est dans son coin.",
+      "Une petite touche ouvre toujours son menu.",
+    ],
+  },
+  {
+    date: "2026-11-30",
     titre: "La Coupe de France et le Golden Boy arrivent dans l'appli",
     type: "donnees",
     points: [

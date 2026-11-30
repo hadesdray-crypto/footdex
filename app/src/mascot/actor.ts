@@ -23,7 +23,7 @@ export type Actor = {
 
 const SIDE_ONLY: Pose[] = ["push", "kick", "bow"];
 
-export function createActor(look: Look, x: number, y: number, hooks: { onTap: () => void; onMove: (x: number, y: number) => void }): Actor {
+export function createActor(look: Look, x: number, y: number, hooks: { onTap: () => void; onMove: (x: number, y: number) => void; onGrab?: (e: PointerEvent) => void }): Actor {
   const el = document.createElement("div");
   el.className = "act";
   el.setAttribute("role", "button");
@@ -137,6 +137,16 @@ export function createActor(look: Look, x: number, y: number, hooks: { onTap: ()
     e.stopPropagation();
     hooks.onTap();
   });
+  // while he walks, the finger can still grab him (to move him, or to throw him)
+  if (hooks.onGrab) {
+    el.style.touchAction = "none";
+    el.addEventListener("pointerdown", (e) => {
+      if (me.dead) return;
+      e.preventDefault();
+      e.stopPropagation();
+      hooks.onGrab?.(e);
+    });
+  }
   // the screen turned: he stays at the same place of the new screen
   const stopEcran = surEcranTourne((d) => {
     recaler(me, d);
