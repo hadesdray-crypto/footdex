@@ -17,7 +17,21 @@ concurrency:
 jobs:
   construire:
     runs-on: ubuntu-latest
+    outputs:
+      actif: ${{ steps.pages.outputs.actif }}
     steps:
+      # Pages doit être activé une fois dans les réglages du dépôt (Settings > Pages > Source : GitHub Actions).
+      # Tant que ce n'est pas fait, on construit quand même le site mais on ne tente pas de le publier.
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" > /dev/null 2>&1; then
+            echo "actif=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "actif=non" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages pas encore activé::Le site est construit mais pas publié. Activer une fois : Settings > Pages > Source : GitHub Actions."
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -31,6 +45,7 @@ jobs:
           path: dist/site
   publier:
     needs: construire
+    if: needs.construire.outputs.actif == 'oui'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
