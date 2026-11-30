@@ -3,6 +3,17 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    date: "2026-11-30",
+    titre: "Mise à jour du lundi : les nouvelles du foot",
+    type: "donnees",
+    points: [
+      "9 nouveaux scores de Ligue 1, ceux du week-end du 27 au 29 novembre.",
+      "Le Paris SG a battu Lorient 2 à 0. Monaco a gagné 3 à 1 à Lyon. Lens a marqué 5 buts à Angers.",
+      "Les 9 matchs de Ligue 1 du 4 au 6 décembre sont dans la page Saison.",
+      "Pas de match de Ligue 2 cette semaine. Aucun joueur n'a changé de club.",
+    ],
+  },
+  {
     date: "2026-11-24",
     titre: "Version 77 : les gestes de Philippe",
     type: "appli",
