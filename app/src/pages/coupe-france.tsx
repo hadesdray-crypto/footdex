@@ -28,6 +28,28 @@ export function CoupeEmbleme({ id, className }: { id: string; className?: string
       </svg>
     );
   }
+  if (id === "afrique") {
+    return (
+      <svg viewBox="0 0 120 120" className={cx("embleme", className)} aria-hidden="true">
+        <defs>
+          <radialGradient id="af-or" cx="38%" cy="30%" r="80%">
+            <stop offset="0" stopColor="#fff6d3" />
+            <stop offset="0.55" stopColor="#f6c453" />
+            <stop offset="1" stopColor="#8a5c12" />
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="56" r="52" fill="none" stroke="#16a34a" strokeWidth="5" opacity="0.7" strokeDasharray="54 109" />
+        <circle cx="60" cy="56" r="52" fill="none" stroke="#facc15" strokeWidth="5" opacity="0.7" strokeDasharray="54 109" strokeDashoffset="-109" />
+        <circle cx="60" cy="56" r="52" fill="none" stroke="#dc2626" strokeWidth="5" opacity="0.7" strokeDasharray="54 109" strokeDashoffset="-54" />
+        <circle cx="60" cy="52" r="34" fill="url(#af-or)" stroke="#1d1405" strokeWidth="2" />
+        <path d="M52 30 C60 27 70 30 74 36 C78 40 82 42 80 48 C77 54 72 56 72 63 C72 70 66 76 62 78 C59 72 60 66 56 62 C52 58 46 58 44 52 C42 46 45 38 52 30 Z" fill="#1d1405" opacity="0.6" />
+        <rect x="40" y="94" width="40" height="14" rx="4" fill="#3b2a0b" stroke="#f6c453" strokeWidth="2" />
+        <text x="60" y="105" textAnchor="middle" fontSize="10" fontWeight="900" fill="#ffe49a" fontFamily="system-ui, sans-serif">
+          CAF
+        </text>
+      </svg>
+    );
+  }
   if (id === "ballon") {
     return (
       <svg viewBox="0 0 120 120" className={cx("embleme", className)} aria-hidden="true">
@@ -76,6 +98,7 @@ const RANG: Record<string, number> = { L1: 1, L2: 2, L3: 3, N1: 4, N2: 5, R1: 6,
 
 /** Un petit club qui sort un club plus haut placé. */
 function exploit(m: CdfMatch): boolean {
+  if (!m.qualifie) return false;
   const w = m.qualifie === "home" ? m.hn : m.an;
   const l = m.qualifie === "home" ? m.an : m.hn;
   if (!w || !l || !RANG[w] || !RANG[l]) return false;
@@ -170,7 +193,7 @@ function Dossier({ cdf, tourId, setTourId, filtre, setFiltre }: { cdf: CoupeFran
         </aside>
       ) : null}
 
-      <Section title={`${tour.nom}, ${tour.dates}`} kicker="Les résultats">
+      <Section title={`${tour.nom}, ${tour.dates}`} kicker={tour.tirage ? "Le tirage au sort" : "Les résultats"}>
         <Chips label="Choisir le tour" value={tour.id} options={cdf.tours.map((t) => [t.id, t.nom] as [string, string])} onChange={setTourId} />
         <ul className="cdf-faits">
           {tour.faits.map((f) => (
@@ -194,7 +217,9 @@ function Dossier({ cdf, tourId, setTourId, filtre, setFiltre }: { cdf: CoupeFran
           ))}
         </ul>
         <p className="muted">
-          Le club écrit en gras est qualifié. « Exploit » : le gagnant joue au moins deux divisions plus bas que le perdant.
+          {tour.tirage
+            ? "Les matchs ne sont pas encore joués : les scores arriveront après. Le premier club nommé joue chez lui."
+            : "Le club écrit en gras est qualifié. « Exploit » : le gagnant joue au moins deux divisions plus bas que le perdant."}
         </p>
         <p className="muted">Sources : {tour.sources}</p>
         {tour.attente ? <p className="muted">En attente : {tour.attente}</p> : null}

@@ -706,8 +706,8 @@ export function loadInfosMaj(): Promise<InfosMaj | null> {
 }
 
 /** Le dossier Coupe de France de la saison : les tours joués, les qualifiés, la suite. */
-export type CdfMatch = { date: string; home: string; away: string; hn?: string; an?: string; hg?: number; ag?: number; tab?: string | true; qualifie: "home" | "away"; note?: string };
-export type CdfTour = { id: string; nom: string; dates: string; matchs: CdfMatch[]; sources: string; faits: string[]; attente?: string };
+export type CdfMatch = { date: string; home: string; away: string; hn?: string; an?: string; hg?: number; ag?: number; tab?: string | true; qualifie?: "home" | "away"; note?: string };
+export type CdfTour = { id: string; nom: string; dates: string; tirage?: boolean; matchs: CdfMatch[]; sources: string; faits: string[]; attente?: string };
 export type CoupeFrance = {
   edition: string;
   numero: number;

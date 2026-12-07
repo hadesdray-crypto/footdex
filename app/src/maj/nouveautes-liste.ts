@@ -3,6 +3,19 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    date: "2026-12-07",
+    titre: "Mise à jour du lundi : les nouvelles du foot",
+    type: "donnees",
+    points: [
+      "9 nouveaux scores de Ligue 1, ceux du week-end du 4 au 6 décembre.",
+      "Le Paris SG a gagné 2 à 0 à Toulouse. Marseille a battu Nice 1 à 0. Rennes a battu Brest 4 à 3.",
+      "8 nouveaux scores de Ligue 2. Boulogne a battu Pau 4 à 3.",
+      "Coupe de France : on connaît les 32es de finale. Le Paris SG va à Saint-Pierre Milizac, Lens va à Reipertswiller. Les matchs ont lieu du 18 au 20 décembre.",
+      "Nouveau rayon : le Ballon d'Or africain. Achraf Hakimi l'a gagné une deuxième fois. Touche sa carte pour voir sa fiche.",
+      "Les 9 matchs de Ligue 1 du 11 au 13 décembre sont dans la page Saison. Aucun joueur n'a changé de club.",
+    ],
+  },
+  {
     date: "2026-11-30",
     titre: "Version 78 : on peut attraper son personnage quand il se promène",
     type: "appli",

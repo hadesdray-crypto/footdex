@@ -12,11 +12,14 @@ import { cx, fmt, fold, longDate, shortDate } from "../util";
 
 // ------------------------------------------------------------------ coupes
 
+/** Les rayons qui sont des prix (des lauréats), pas des finales. */
+const PRIX = new Set(["goldenboy", "ballon", "afrique"]);
+
 export function Coupes({ album }: { album: Album }) {
   return (
     <div>
       <PageTitle kicker={`${album.coupes.length} rayons`} title="Les coupes">
-        <p>Les coupes et les trophées : la Coupe de France de cette saison tour par tour, les dernières finales, le Ballon d'Or, le Golden Boy, et la source de chaque ligne.</p>
+        <p>Les coupes et les trophées : la Coupe de France de cette saison tour par tour, les dernières finales, le Ballon d'Or, le Golden Boy, le Ballon d'Or africain, et la source de chaque ligne.</p>
       </PageTitle>
       <div className="doors doors--list">
         {album.coupes.map((c) => (
@@ -25,9 +28,9 @@ export function Coupes({ album }: { album: Album }) {
             to={{ page: "coupe", id: c.id }}
             kicker={c.kicker}
             title={c.title}
-            figure={c.id === "france" ? "Édition 2026-2027 en cours" : c.id === "goldenboy" || c.id === "ballon" ? `${c.finals.length} lauréats` : `${c.finals.length} finale${c.finals.length > 1 ? "s" : ""}`}
-            icon={c.id === "goldenboy" ? LuStar : c.id === "ballon" ? LuSparkles : LuTrophy}
-            tone={c.id === "france" || c.id === "goldenboy" ? "gold" : "glass"}
+            figure={c.id === "france" ? "Édition 2026-2027 en cours" : PRIX.has(c.id) ? `${c.finals.length} lauréats` : `${c.finals.length} finale${c.finals.length > 1 ? "s" : ""}`}
+            icon={c.id === "goldenboy" ? LuStar : c.id === "ballon" ? LuSparkles : c.id === "afrique" ? LuGlobe : LuTrophy}
+            tone={c.id === "france" || c.id === "goldenboy" || c.id === "afrique" ? "gold" : "glass"}
           />
         ))}
       </div>
@@ -38,10 +41,10 @@ export function Coupes({ album }: { album: Album }) {
 export function CoupePage({ album, id }: { album: Album; id: string }) {
   const c = album.coupes.find((x) => x.id === id);
   if (!c) return <p className="empty">Cette coupe n'est pas dans cette édition.</p>;
-  const prix = c.id === "goldenboy" || c.id === "ballon";
+  const prix = PRIX.has(c.id);
   const fiches = c.finals
     .map((f) => (f.player ? album.album.find((p) => p.id === f.player) : undefined))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+    .filter((p, i, all): p is NonNullable<typeof p> => Boolean(p) && all.indexOf(p) === i);
   return (
     <div>
       <BackLink to={{ page: "coupes" }} label="Les coupes" />
@@ -459,7 +462,7 @@ export function Sources({ album }: { album: Album }) {
             ["Fiches de l'album", fmt(album.album.length)],
             ["Joueurs des fichiers du jeu", fmt(25229)],
             ["Visuels du jeu", fmt(15954)],
-            ["Matchs de Ligue 1 et de Ligue 2", fmt(22924)],
+            ["Matchs de Ligue 1 et de Ligue 2", fmt(22941)],
             ["Matchs entre pays", fmt(49947)],
             ["Dont Coupe du monde", fmt(1068)],
             ["Matchs racontés", String(album.matches.length)],
