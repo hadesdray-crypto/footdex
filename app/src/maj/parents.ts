@@ -38,8 +38,3 @@ export function garderLesLiensExternes() {
     true,
   );
 }
-
-/** A multiplication only an adult will answer: a different one each time. */
-export function questionAdulte(): [number, number] {
-  return [12 + Math.floor(Math.random() * 8), 6 + Math.floor(Math.random() * 4)];
-}

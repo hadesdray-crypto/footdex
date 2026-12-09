@@ -11,6 +11,7 @@ export const NOUVEAUTES: Nouveaute[] = [
       "L'atelier des tables : une table à la fois, avec une astuce et un dessin, et le grand tableau qui se colore jusqu'à « par cœur ». Révision du jour pour ne rien oublier.",
       "Mes cours en photo : prends ta leçon en photo, le personnage te la lit et te fait un petit quiz, même sans Internet. Avec Internet, si un adulte l'allume, il t'explique le cours et répond à tes questions.",
       "Mes pouvoirs : chaque chose bien apprise te dit ce qu'elle te permet de faire dans la vraie vie.",
+      "Les réglages des grands s'ouvrent seulement avec le code des grands à 6 chiffres. Plus de « code oublié ».",
       "Pour les grands : Réglages, « Pour les grands », « L'école » (durée, classe, matières, carnet de progrès, et un entraînement obligatoire avant de jouer, éteint d'office).",
     ],
   },
@@ -633,7 +634,7 @@ export const NOUVEAUTES: Nouveaute[] = [
       "Les bandages s'accumulent… Trop de bandages, ou les deux jambes dans le plâtre : l'Arbitre le fait sortir !",
       "Une jambe dans le plâtre : l'Arbitre arrive, les mains sur la tête, tout étonné.",
       "« Change ma voix ! » : le Médecin et l'Arbitre ont aussi leur voix, et il y a 10 voix rigolotes (souris, géant, robot, charabia, écho…).",
-      "Pour les parents (code 6666) : l'atelier des personnages, pour régler combien chacun parle, s'il se promène, s'il peut être lancé, et le caractère de l'Arbitre.",
+      "Pour les parents (avec le code) : l'atelier des personnages, pour régler combien chacun parle, s'il se promène, s'il peut être lancé, et le caractère de l'Arbitre.",
     ],
   },
   {
