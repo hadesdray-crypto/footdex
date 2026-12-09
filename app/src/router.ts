@@ -47,18 +47,22 @@ export type Route =
   | { page: "reg-jeu" }
   | { page: "reg-atelier" }
   | { page: "reg-dev" }
-  | { page: "reg-reparer" };
+  | { page: "reg-reparer" }
+  | { page: "reg-ecole" }
+  | { page: "ecole"; vue: string };
 
 const SIMPLE = new Set([
   "accueil", "joueurs", "paquets", "classeur", "collection", "matchs", "scores", "coupes", "clubs", "saison",
   "lexique", "defi", "grand-defi", "histoires", "videos", "sources", "carte", "coffre", "jeux", "parents", "reglages", "plus",
   "decouvrir", "moi", "personnage", "mission", "machine",
-  "reg-personnage", "reg-voix", "reg-copains", "reg-bruitages", "reg-sons", "reg-apparence", "reg-maj", "reg-sauvegarde", "reg-grands", "reg-ecran", "reg-jeu", "reg-atelier", "reg-dev", "reg-reparer",
+  "reg-personnage", "reg-voix", "reg-copains", "reg-bruitages", "reg-sons", "reg-apparence", "reg-maj", "reg-sauvegarde", "reg-grands", "reg-ecran", "reg-jeu", "reg-atelier", "reg-dev", "reg-reparer", "reg-ecole",
 ]);
 
 export function parse(hash: string): Route {
   const token = decodeURIComponent(hash.replace(/^#/, "")).trim();
   if (SIMPLE.has(token)) return { page: token } as Route;
+  // L'école : « ecole », « ecole-seance », « ecole-table-7 », « ecole-cours-c123 »…
+  if (token === "ecole" || token.startsWith("ecole-")) return { page: "ecole", vue: token.slice(6) };
   const dash = token.indexOf("-");
   if (dash > 0) {
     const head = token.slice(0, dash);
@@ -79,6 +83,7 @@ export function token(route: Route): string {
     case "match": return `match-${route.id}`;
     case "coupe": return `coupe-${route.id}`;
     case "club": return `club-${route.id}`;
+    case "ecole": return route.vue ? `ecole-${route.vue}` : "ecole";
     default: return route.page;
   }
 }

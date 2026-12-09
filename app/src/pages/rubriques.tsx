@@ -40,6 +40,12 @@ export function Decouvrir({ album }: { album: Album }) {
         </div>
       </Section>
 
+      <Section title="Apprendre" kicker="L'école">
+        <div className="doors doors--list">
+          <Door to={{ page: "ecole", vue: "" }} kicker="Chaque jour" title="L'école de Footdex" figure="Maths, français, anglais de 6e, tables par cœur, cours en photo" tone="gold" icon={LuGraduationCap} />
+        </div>
+      </Section>
+
       <Section title="Jouer et gagner" kicker="Pour les pièces">
         <div className="doors doors--list">
           <Door to={{ page: "jeux" }} kicker="On joue ensemble" title="Les jeux" figure="10 jeux avec le personnage" tone="gold" icon={LuPlay} />

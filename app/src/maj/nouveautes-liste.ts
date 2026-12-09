@@ -3,6 +3,19 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    date: "2026-12-09",
+    titre: "L'école de Footdex : 6e, tables par cœur, cours en photo",
+    type: "appli",
+    points: [
+      "Nouveau : l'école, sur l'accueil et dans Découvrir. Maths, français et anglais de 6e, d'après les programmes officiels. Un petit test au début trouve ton niveau, puis les questions s'adaptent.",
+      "Entraînement du jour : chaque jour, Footdex s'ouvre après 10 minutes d'exercices. Le temps compte seulement quand tu réponds. Tu choisis par quoi commencer.",
+      "L'atelier des tables : une table à la fois, avec une astuce et un dessin, et le grand tableau qui se colore jusqu'à « par cœur ». Révision du jour pour ne rien oublier.",
+      "Mes cours en photo : prends ta leçon en photo, le personnage te la lit et te fait un petit quiz, même sans Internet. Avec Internet, si un adulte l'allume, il t'explique le cours et répond à tes questions.",
+      "Mes pouvoirs : chaque chose bien apprise te dit ce qu'elle te permet de faire dans la vraie vie.",
+      "Pour les grands : Réglages, « Pour les grands », « L'école » (durée, classe, matières, carnet de progrès).",
+    ],
+  },
+  {
     date: "2026-12-07",
     titre: "Mise à jour du lundi : les nouvelles du foot",
     type: "donnees",

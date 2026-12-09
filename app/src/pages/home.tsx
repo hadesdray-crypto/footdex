@@ -76,6 +76,10 @@ export function Home({ album }: { album: Album }) {
           <button type="button" className="btn btn--gold btn--glow" onClick={() => go({ page: "mission" })}>Voir la mission</button>
         </section>
       ) : null}
+      <section className="missionbanner" aria-label="L'école">
+        <p><b><LuGraduationCap aria-hidden="true" className="ico-inline" /> L'école de Footdex</b> Séance du jour, tables par cœur, tes cours en photo.</p>
+        <button type="button" className="btn btn--gold" onClick={() => go({ page: "ecole", vue: "" })}>Aller à l'école</button>
+      </section>
       <section className="hero" aria-label="Footdex">
         <div className="hero__text">
           <p className="hero__for">Pour Raphaël</p>

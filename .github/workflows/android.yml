@@ -28,6 +28,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Construire la page
+        env:
+          GEMINI_CLE: ${{ secrets.GEMINI_CLE }}
         run: |
           npm install --no-audit --no-fund
           APK_VERSION=${{ github.run_number }} node tools/build-app.mjs

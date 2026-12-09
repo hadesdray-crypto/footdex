@@ -33,6 +33,8 @@ const js = await build({
     "process.env.NODE_ENV": JSON.stringify(dev ? "development" : "production"),
     __HORS_LIGNE__: kind === "site" ? "true" : "false",
     __APK__: kind === "apk" ? "true" : "false",
+    // La clé gratuite des explications de cours : seulement dans l'APK, depuis le secret GitHub GEMINI_CLE (jamais dans le dépôt).
+    __CLE_IA__: JSON.stringify(kind === "apk" ? process.env.GEMINI_CLE || "" : ""),
     __APK_VERSION__: JSON.stringify(APK_VERSION),
     __VERSION_APP__: JSON.stringify(VERSION),
     __FICHIERS_DONNEES__: JSON.stringify(FICHIERS_DONNEES),

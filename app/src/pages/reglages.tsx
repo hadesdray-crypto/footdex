@@ -32,10 +32,10 @@ import { Internet, Journal, Sauvegarde, TempsParJour, Version } from "./parents"
 import { Essais, ReglagesJeu } from "./reglages-jeu";
 
 const HUB: Route = { page: "moi" };
-const GRANDS: Route = { page: "reg-grands" };
+export const GRANDS: Route = { page: "reg-grands" };
 
 /** The frame of one screen: back arrow, title, content. `grands` screens need the parents' code. */
-function Ecran({ titre, kicker, retour = HUB, nomRetour = "Paramètres", grands = false, children }: { titre: string; kicker?: string; retour?: Route; nomRetour?: string; grands?: boolean; children: ReactNode }) {
+export function Ecran({ titre, kicker, retour = HUB, nomRetour = "Paramètres", grands = false, children }: { titre: string; kicker?: string; retour?: Route; nomRetour?: string; grands?: boolean; children: ReactNode }) {
   return (
     <div className="reg">
       <BackLink to={retour} label={nomRetour} />
@@ -276,6 +276,7 @@ export function RegGrands() {
   return (
     <Ecran titre="Réglages des grands" kicker="Code parent" grands>
       <div className="doors doors--list">
+        <Door to={{ page: "reg-ecole" }} kicker="Les grands" title="L'école" figure="Entraînement du jour, classe, matières, progrès" tone="gold" icon={LuSettings} />
         <Door to={{ page: "reg-ecran" }} kicker="Les grands" title="Temps d'écran et Internet" figure="Limiter le temps, couper les liens" icon={LuLock} />
         <Door to={{ page: "reg-jeu" }} kicker="Les grands" title="Réglages du jeu" figure="Paquets, chances, coffre, mission" icon={LuSettings} />
         <Door to={{ page: "reg-atelier" }} kicker="Les grands" title="L'atelier des personnages" figure="Combien chacun parle et bouge, l'arbitre de fluidité" icon={LuUserRound} />
