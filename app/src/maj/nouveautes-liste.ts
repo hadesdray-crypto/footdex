@@ -4,6 +4,14 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 export const NOUVEAUTES: Nouveaute[] = [
   {
     date: "2026-12-09",
+    titre: "Flèche retour : l'appli propose de quitter",
+    type: "appli",
+    points: [
+      "Flèche retour : à l'accueil, l'appli propose de quitter.",
+    ],
+  },
+  {
+    date: "2026-12-09",
     titre: "L'école de Footdex : 6e, tables par cœur, cours en photo",
     type: "appli",
     points: [

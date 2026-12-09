@@ -41,6 +41,8 @@ import { type Route, token, useRoute } from "./router";
 import { collectPacks, connectRemote } from "./store";
 import { Failure, useLoad } from "./ui/bits";
 import { Shell } from "./ui/shell";
+import { Quitter } from "./ui/quitter";
+import { demarrerRetour } from "./retour";
 
 function Page({ route, album }: { route: Route; album: Album }) {
   switch (route.page) {
@@ -150,6 +152,7 @@ function App() {
       <SoinsHote />
       <PorteEcole page={route.page} />
       <NouveauPouvoir />
+      <Quitter />
     </Shell>
   );
 }
@@ -173,4 +176,5 @@ setTimeout(() => void connectRemote(), 0);
 void demarrerHorsLigne();
 demarrerMajApk();
 demarrerTempsEcran();
+demarrerRetour();
 garderLesLiensExternes();

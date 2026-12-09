@@ -307,3 +307,11 @@ abbr { text-decoration: underline dotted; }
 .signal__done { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 14px 4px 4px; color: var(--fg-2); }
 .signal__done > svg { width: 46px; height: 46px; color: var(--good); }
 .signal__big { font: 900 34px/1 var(--f-display); text-transform: uppercase; color: var(--fg); }
+
+/* Fenêtre « Quitter l'application ? » */
+.quitter { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; animation: fadein 0.2s ease both; }
+.quitter__fond { position: fixed; inset: 0; border: 0; padding: 0; background: rgba(3, 5, 10, 0.78); }
+.quitter__boite { position: relative; width: min(100%, 360px); display: grid; gap: 14px; text-align: center; padding: 22px 18px 18px; background: var(--night-2); border: 1px solid rgba(246, 196, 83, 0.35); border-radius: 22px; box-shadow: 0 20px 60px -10px #000; }
+.quitter__titre { font: 800 24px/1.1 var(--f-display); letter-spacing: 0.03em; text-transform: uppercase; }
+.quitter__texte { color: var(--fg-2); font-size: 15px; }
+.quitter__boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

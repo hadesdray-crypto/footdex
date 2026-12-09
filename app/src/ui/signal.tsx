@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LuCircleCheck, LuCopy, LuFlag, LuSend, LuX } from "react-icons/lu";
 import { cx, storageGet, storageSet } from "../util";
+import { Couche } from "./cards";
 
 type Kind = "erreur" | "info" | "idee";
 const KINDS: { id: Kind; label: string; hint: string }[] = [
@@ -114,6 +115,7 @@ export function Signal() {
       </button>
       {open ? createPortal(
         <div className="signal" role="dialog" aria-modal="true" aria-labelledby="signal-title">
+          <Couche onClose={close} />
           <button type="button" className="signal__backdrop" aria-label="Fermer" onClick={close} />
           <div className="signal__sheet">
             <span className="signal__grip" aria-hidden="true" />

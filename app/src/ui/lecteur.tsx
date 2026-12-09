@@ -9,6 +9,7 @@ import { internetPermis } from "../maj/parents";
 import { say } from "../mascot/state";
 import { click } from "../sound";
 import type { Video } from "../videos";
+import { Couche } from "./cards";
 
 let ouvrirVideo: ((v: Video) => void) | null = null;
 
@@ -43,6 +44,7 @@ export function Lecteur() {
   const src = `https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&hl=fr&cc_lang_pref=fr`;
   return createPortal(
     <div className="lecteur" role="dialog" aria-modal="true" aria-label={v.titre}>
+      <Couche onClose={() => setV(null)} />
       <div className="lecteur__bar">
         <button type="button" className="btn btn--soft" onClick={() => { click("back"); setV(null); }}><LuX aria-hidden="true" /> Fermer</button>
         <span className="lecteur__titre">

@@ -279,6 +279,19 @@ export function useOverlay(onClose: () => void) {
   }, []);
 }
 
+/** Pose une marche dans l'historique tant qu'une fenêtre est ouverte : la flèche retour la referme. */
+export function Couche({ onClose }: { onClose: () => void }) {
+  useOverlay(onClose);
+  return null;
+}
+
+/** Referme la fenêtre ouverte la plus haute (flèche retour). Dit s'il y en avait une. */
+export function fermerCoucheHaute(): boolean {
+  if (!couches.length) return false;
+  history.back();
+  return true;
+}
+
 /** A card taken out of the binder and held up to the light. */
 export function CardViewer({ card, onClose }: { card: CardRef; onClose: () => void }) {
   const state = useStore();
