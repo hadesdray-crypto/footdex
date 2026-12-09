@@ -12,7 +12,8 @@ const CLE = "footdex.verrou-ecole";
 const CLE_OUVERT = "footdex.verrou-ouvert-jour";
 export const MINUTES_POSSIBLES = [5, 10, 15, 20] as const;
 type Reglage = { actif: boolean; minutes: number };
-const DEFAUT: Reglage = { actif: true, minutes: 10 };
+// Éteint d'office pour Footdex : un adulte peut l'allumer dans Réglages, « Pour les grands », « L'école ».
+const DEFAUT: Reglage = { actif: false, minutes: 10 };
 
 function lire(): Reglage {
   try {

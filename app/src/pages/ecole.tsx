@@ -32,7 +32,7 @@ import {
 } from "../ecole/moteur";
 import { calculTable } from "../ecole/donnees/maths";
 import { dire, direAnglais, sonFaux, sonJuste, sonVictoire, taire, voixPossible } from "../ecole/voix";
-import { signalerActivite, useCompteurEcole, useVerrou } from "../ecole/verrou";
+import { reglageVerrou, signalerActivite, useCompteurEcole, useVerrou } from "../ecole/verrou";
 import { noterFait, nombreParCoeur } from "../ecole/tables-coeur";
 import { mesPouvoirs, verifierCompetence } from "../ecole/pouvoirs";
 import { REUSSI_APRES_ERREUR, SERIE, encourager } from "../ecole/encouragements";
@@ -166,6 +166,7 @@ function AccueilEcole() {
 
 function EntrainementDuJour() {
   const v = useVerrou();
+  if (!reglageVerrou().actif) return null;
   const min = v.requises / 60;
   const fait = v.secondes >= v.requises;
   return (
