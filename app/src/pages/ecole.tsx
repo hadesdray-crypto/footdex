@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { LuBookOpen, LuCalculator, LuChevronLeft, LuLanguages, LuTimer, LuVolume2 } from "react-icons/lu";
 import { PageTitle } from "../ui/bits";
 import { back, go } from "../router";
-import { say } from "../mascot/state";
+import { say, installAndroidVoices } from "../mascot/state";
 import {
   MATIERES,
   abonnerEcole,
@@ -21,6 +21,7 @@ import {
   progresMatiere,
   prochaineQuestion,
   questionDeTest,
+  ecouteSeule,
   recordTables,
   reglagesEcole,
   reponseJuste,
@@ -31,7 +32,7 @@ import {
   type Question,
 } from "../ecole/moteur";
 import { calculTable } from "../ecole/donnees/maths";
-import { dire, direAnglais, sonFaux, sonJuste, sonVictoire, taire, voixPossible } from "../ecole/voix";
+import { dire, direAnglais, voixAnglaiseDispo, sonFaux, sonJuste, sonVictoire, taire, voixPossible } from "../ecole/voix";
 import { reglageVerrou, signalerActivite, useCompteurEcole, useVerrou } from "../ecole/verrou";
 import { noterFait, nombreParCoeur } from "../ecole/tables-coeur";
 import { mesPouvoirs, verifierCompetence } from "../ecole/pouvoirs";
@@ -201,12 +202,14 @@ function PagePouvoirs() {
 
 // ---------------------------------------------------------------- la séance
 type Etape = { q: Question; test?: { m: Matiere; n: 1 | 2 | 3 } };
+let voixEnPrete: boolean | null = null;
+void voixAnglaiseDispo().then((v) => (voixEnPrete = v));
 function planDuTest(matieres: Matiere[]): Etape[] {
   const plan: Etape[] = [];
   for (const m of matieres) {
     if (testFait(m)) continue;
     for (const n of [1, 1, 2, 2, 3] as const) {
-      const q = questionDeTest(m, n);
+      const q = questionDeTest(m, n, undefined, voixEnPrete !== true);
       if (q) plan.push({ q, test: { m, n } });
     }
   }
@@ -410,6 +413,14 @@ function QuestionVue({ q, repondu, onRepondre }: { q: Question; repondu: { juste
   const [saisie, setSaisie] = useState("");
   const [choisi, setChoisi] = useState<number | null>(null);
   const champ = useRef<HTMLInputElement>(null);
+  const [vocale, setVocale] = useState<boolean | null>(null);
+  useEffect(() => {
+    let vivant = true;
+    void voixAnglaiseDispo().then((v) => vivant && setVocale(v));
+    return () => { vivant = false; };
+  }, []);
+  // Question d'écoute dont la phrase n'est écrite nulle part : sans voix anglaise, on l'affiche (sinon impossible à faire).
+  const cachee = ecouteSeule(q) && vocale === false;
   useEffect(() => {
     if ((q.type === "saisie" || q.type === "dictee") && !repondu) champ.current?.focus({ preventScroll: true });
   }, [q, repondu]);
@@ -429,8 +440,14 @@ function QuestionVue({ q, repondu, onRepondre }: { q: Question; repondu: { juste
       <p className="ec-enonce"><Gras texte={q.enonce} /></p>
       {q.sous && !q.texte ? <p className={q.dire?.langue === "en" && q.sous === q.dire.texte ? "ec-anglais" : "ec-petit ec-centre"}>{q.sous}</p> : null}
       {q.type === "dictee" && !voixPossible() ? <p className="ec-petit ec-centre">Pas de voix sur cet appareil : un adulte peut lire le mot à voix haute.</p> : null}
+      {cachee && q.dire ? (
+        <p className="ec-anglais">{q.dire.texte}<span className="ec-petit ec-centre"> Pas de voix anglaise sur cet appareil : la phrase est écrite ici.</span></p>
+      ) : null}
+      {q.dire?.langue === "en" && vocale === false ? (
+        <button type="button" className="btn btn--gold ec-milieu" onClick={() => installAndroidVoices()}>Installer la voix anglaise</button>
+      ) : null}
       <BoutonEcouter q={q} />
-      {q.dire?.langue === "en" ? <p className="ec-petit ec-centre">Tu n'entends rien en anglais ? Un adulte peut installer la voix anglaise dans les réglages de la tablette (synthèse vocale).</p> : null}
+      {q.dire?.langue === "en" && !cachee ? <p className="ec-petit ec-centre">Tu n'entends rien en anglais ? Un adulte peut installer la voix anglaise dans les réglages de la tablette (synthèse vocale).</p> : null}
       {q.type === "choix" && q.choix ? (
         <ul className={`ec-choix ${q.choix.some((c) => c.length > 18) ? "ec-choix--1" : ""}`}>
           {q.choix.map((c, i) => {

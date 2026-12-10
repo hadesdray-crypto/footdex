@@ -274,11 +274,24 @@ export function cleCarte(c: Competence, item: string) {
 }
 
 /** Une question du test de départ, pour un niveau donné. */
-export function questionDeTest(m: Matiere, n: 1 | 2 | 3, r: Hasard = hasard): Question | null {
+export function questionDeTest(m: Matiere, n: 1 | 2 | 3, r: Hasard = hasard, sansEcoute = false): Question | null {
   const liste = COMPETENCES.filter((c) => c.matiere === m && c.n === n);
   if (!liste.length) return null;
-  const c = unDe(r, liste);
-  return c.gen(r, c.items ? unDe(r, c.items) : c.id);
+  let q: Question | null = null;
+  // Sans voix anglaise, on ne pose pas de question qu'il faut entendre pour la faire.
+  for (let essai = 0; essai < 60; essai++) {
+    const c = unDe(r, liste);
+    q = c.gen(r, c.items ? unDe(r, c.items) : c.id);
+    if (!sansEcoute || !ecouteSeule(q)) return q;
+  }
+  return q;
+}
+
+/** Une question dont la phrase anglaise n'est écrite nulle part (il faut l'entendre pour répondre). */
+export function ecouteSeule(q: Question): boolean {
+  if (q.dire?.langue !== "en") return false;
+  const vu = [q.enonce, q.sous ?? "", q.texte ?? ""].join(" ");
+  return !vu.includes(q.dire.texte) && !q.couleur;
 }
 
 /** La fin du test de départ : le niveau de départ selon les réponses (par niveau : justes / posées). */

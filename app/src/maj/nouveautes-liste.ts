@@ -3,6 +3,16 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    date: "2026-12-10",
+    titre: "École : anglais faisable sans voix anglaise",
+    type: "appli",
+    points: [
+      "Le test d'anglais ne pose plus de question qu'il faut entendre quand la voix anglaise manque.",
+      "Dans les exercices, si la voix anglaise manque, la phrase s'écrit à l'écran.",
+      "Nouveau bouton « Installer la voix anglaise » : un adulte valide l'installation sur la tablette.",
+    ],
+  },
+  {
     date: "2026-12-09",
     titre: "Flèche retour : l'appli propose de quitter",
     type: "appli",

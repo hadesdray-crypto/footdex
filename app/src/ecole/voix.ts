@@ -51,3 +51,25 @@ export const sonVictoire = () => {
   fanfare("eclat");
   crowd(0.8);
 };
+
+let vocaleAnglaise: Promise<boolean> | null = null;
+/** Y a-t-il une voix anglaise sur l'appareil ? Sans elle, les exercices d'écoute montrent la phrase écrite. */
+export function voixAnglaiseDispo(): Promise<boolean> {
+  if (vocaleAnglaise) return vocaleAnglaise;
+  vocaleAnglaise = (async () => {
+    try {
+      if (moduleDisponible("TextToSpeech")) {
+        const r = await appeler<{ voices: { lang?: string; name?: string }[] }>("TextToSpeech", "getSupportedVoices");
+        return (r?.voices ?? []).some((v) => /^en/i.test(v.lang ?? "") || /^en[-_]/i.test(v.name ?? ""));
+      }
+      if (!("speechSynthesis" in window)) return false;
+      const lire = () => window.speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith("en"));
+      if (lire()) return true;
+      await new Promise((ok) => window.setTimeout(ok, 800));
+      return lire();
+    } catch {
+      return false;
+    }
+  })();
+  return vocaleAnglaise;
+}
