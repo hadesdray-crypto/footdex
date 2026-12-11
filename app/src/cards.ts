@@ -16,7 +16,7 @@ export const SHINY_STARS = 40;
 export const SHINY_CHANCE = 1 / 60;
 export const RARITIES: Rarity[] = ["base", "rare", "eclat", "legende", "moment"];
 
-export type GroupId = "france" | "stars" | "jeunes" | "europe" | "monde" | "moments" | "legendes";
+export type GroupId = "france" | "stars" | "jeunes" | "europe" | "monde" | "moments" | "legendes" | "collector";
 
 export const GROUPS: Record<GroupId, { name: string; text: string }> = {
   france: { name: "Ligue 1 et Ligue 2", text: "Les effectifs 2026-2027 des clubs français." },
@@ -26,6 +26,7 @@ export const GROUPS: Record<GroupId, { name: string; text: string }> = {
   monde: { name: "Le monde entier", text: "Tous les autres joueurs des fichiers du jeu qui ont une photo." },
   moments: { name: "Les grands soirs", text: "Les matchs racontés dans l'album." },
   legendes: { name: "Les légendes", text: "Les grandes fiches des joueurs qui ont fini leur carrière." },
+  collector: { name: "Les collectors", text: "Des cartes uniques, très rares, qui sortent par surprise d'un paquet." },
 };
 
 export const CARDS_PER_CHEMIN = 100;
@@ -97,7 +98,7 @@ export type Visual =
 
 export type CardRef = {
   id: string;
-  kind: "album" | "game" | "moment";
+  kind: "album" | "game" | "moment" | "collector";
   target: string;
   rarity: Rarity;
   group: GroupId;
@@ -260,9 +261,51 @@ function lastName(name: string): string {
 
 export type Pools = Record<GroupId, CardRef[]>;
 
+/** Les cartes collector : uniques, jamais tirées comme les autres, elles sortent par surprise d'un paquet (voir collectorSurprise). */
+export const COLLECTOR_DELPHINE: CardRef = {
+  id: "x:delphine",
+  kind: "collector",
+  target: "delphine",
+  rarity: "legende",
+  group: "collector",
+  name: "L'anniversaire de Delphine",
+  short: "Delphine",
+  sub: "Carte collector",
+  pos: "N°1",
+  club: "Avec Arcane, le chien de la maison",
+  nation: "Anniversaire",
+  number: null,
+  rating: null,
+  serial: "Collector · 1 paquet sur 170",
+  visual: { type: "portrait", src: "img/collector/delphine.webp" },
+  thumb: "img/collector/delphine-mini.webp",
+  fame: 2000,
+  born: "",
+  line: "Une carte unique pour l'anniversaire de Delphine.",
+  clues: ["Une carte collector", "Un anniversaire", "Un chien"],
+};
+/** Le nom de la rareté affiché : « Collector » pour une carte collector. */
+export function rarityLabel(card: CardRef): string {
+  return card.kind === "collector" ? "Collector" : RARITY[card.rarity].label;
+}
+export const COLLECTORS: CardRef[] = [COLLECTOR_DELPHINE];
+/** Une chance sur 170, à chaque paquet ouvert. */
+export const COLLECTOR_CHANCE = 1 / 170;
+
+/** À chaque paquet : une chance sur 170 que la carte collector remplace la plus petite carte du paquet. */
+export function collectorSurprise(pulled: Pulled[]): Pulled[] {
+  if (pulled.length === 0 || random() >= COLLECTOR_CHANCE) return pulled;
+  if (pulled.some((p) => p.card.kind === "collector")) return pulled;
+  let low = 0;
+  pulled.forEach((p, i) => { if (RARITY[p.card.rarity].rank < RARITY[pulled[low].card.rarity].rank) low = i; });
+  const out = [...pulled];
+  out[low] = { card: COLLECTOR_DELPHINE, shiny: false };
+  return out;
+}
+
 /** Every card that exists, by group. The world groups need the people index. */
 export function buildPools(album: Album, people: Person[] | null): Pools {
-  const pools: Pools = { france: [], stars: [], jeunes: [], europe: [], monde: [], moments: [], legendes: [] };
+  const pools: Pools = { france: [], stars: [], jeunes: [], europe: [], monde: [], moments: [], legendes: [], collector: [...COLLECTORS] };
   for (const p of album.album) {
     const card = albumCard(album, p);
     pools[card.group].push(card);
@@ -309,7 +352,7 @@ export const SLOT_ODDS: Record<"normal" | "last", Record<Rarity, number>> = {
  * How often each group is picked once the rarity is drawn. The French clubs fill most packs at the
  * start ("parfois une star"); the groups brought by the newest path count twice, so they show up.
  */
-const GROUP_WEIGHT: Record<GroupId, number> = { france: 6, stars: 1, jeunes: 3, europe: 4, monde: 3, moments: 1, legendes: 1 };
+const GROUP_WEIGHT: Record<GroupId, number> = { france: 6, stars: 1, jeunes: 3, europe: 4, monde: 3, moments: 1, legendes: 1, collector: 0 };
 
 type Draw = { pools: Pools; groups: GroupId[]; boost: Set<GroupId>; owned: Record<string, unknown>; taken: Set<string> };
 

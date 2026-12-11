@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Piece } from "../ui/Piece";
 import { LuBookOpen, LuCheck, LuLayers, LuLock, LuPackageOpen, LuStore } from "react-icons/lu";
-import { BACKS, CHEMINS, GROUPS, RARITIES, RARITY, cardById, cheminOf, drawRarity, openGroups, shopRarities, type CardRef, type GroupId, type Rarity } from "../cards";
+import { BACKS, CHEMINS, GROUPS, RARITIES, RARITY, cardById, cheminOf, drawRarity, openGroups, shopRarities, type CardRef, type GroupId, type Rarity, rarityLabel } from "../cards";
 import { albumPages } from "../collection";
 import type { Album } from "../data";
 import { buyCard, chooseBack, useStore } from "../store";
@@ -229,7 +229,7 @@ function MyCards({ byId, waiting, onView, pools, chemin }: { byId: Map<string, C
           const own = state.cards[card.id];
           return (
             <div key={card.id} className="binder__slot">
-              <Carte card={card} count={own?.[0]} shiny={(own?.[3] ?? 0) > 0} size="sm" tilt={false} onClick={() => onView(card)} label={`${card.name}, carte ${RARITY[card.rarity].label}`} />
+              <Carte card={card} count={own?.[0]} shiny={(own?.[3] ?? 0) > 0} size="sm" tilt={false} onClick={() => onView(card)} label={`${card.name}, carte ${rarityLabel(card)}`} />
             </div>
           );
         })}
@@ -307,13 +307,13 @@ function AlbumTab({ album, pools, onView }: { album: Album; pools: ReturnType<ty
             const own = state.cards[c.id];
             return own ? (
               <div key={c.id} className="slot slot--got">
-                <Carte card={c} count={own[0]} shiny={own[3] > 0} size="sm" tilt={false} onClick={() => onView(c)} label={`${c.name}, carte ${RARITY[c.rarity].label}`} />
+                <Carte card={c} count={own[0]} shiny={own[3] > 0} size="sm" tilt={false} onClick={() => onView(c)} label={`${c.name}, carte ${rarityLabel(c)}`} />
               </div>
             ) : (
               <div key={c.id} className={cx("slot slot--empty", `slot--${c.rarity}`)}>
                 <span className="slot__num">{c.number ?? (c.kind === "moment" ? c.pos : "?")}</span>
                 <span className="slot__name">{c.short}</span>
-                <span className="slot__pos">{c.kind === "moment" ? c.sub : `${c.pos} · ${RARITY[c.rarity].label}`}</span>
+                <span className="slot__pos">{c.kind === "moment" ? c.sub : `${c.pos} · ${rarityLabel(c)}`}</span>
               </div>
             );
           })}

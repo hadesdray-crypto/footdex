@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Piece } from "../ui/Piece";
 import { LuGift, LuGraduationCap, LuPackageOpen, } from "react-icons/lu";
 import {
-  CARDS_PER_CHEMIN, CHEMINS, GIFT_LABEL, PACK_TYPES, RARITIES, RARITY, SHINY_STARS, SLOT_ODDS, buildPools, byValue, cheminOf, drawGift, drawPack, needsPeople, openGroups,
+  CARDS_PER_CHEMIN, CHEMINS, GIFT_LABEL, PACK_TYPES, RARITIES, RARITY, SHINY_STARS, SLOT_ODDS, COLLECTORS, buildPools, byValue, cheminOf, collectorSurprise, drawGift, drawPack, needsPeople, openGroups,
   type GiftKind, type Pools, type Pulled, type Rarity,
 } from "../cards";
 import { type Album, type Person, loadPeople } from "../data";
@@ -54,6 +54,7 @@ const KIND_TITLE: Record<PackKind, string> = {
 /** Records the pack first (nothing is lost if the page closes), then hands the cards to the opening scene. */
 export function startOpening(kind: PackKind, pulled: Pulled[], giftId?: string, title?: string, stockIdx?: number): Opening | null {
   if (pulled.length === 0) return null;
+  pulled = collectorSurprise(pulled);
   const chemin = cheminOf(getState().opened).index;
   const result = recordPack(kind, pulled, giftId, 0, stockIdx);
   return { id: ++openingSeq, kind, title: title ?? KIND_TITLE[kind], pulled: [...pulled].sort(byValue), result, chemin };
@@ -263,6 +264,17 @@ export function Packs({ album }: { album: Album }) {
                   <Piece />  en plus
                 </td>
               </tr>
+              <tr>
+                <th scope="row">
+                  <span className="dot dot--legende" aria-hidden="true" /> Collector
+                  <small>l'anniversaire de Delphine</small>
+                </th>
+                <td colSpan={2}>1 paquet sur 170</td>
+                <td className="oddstable__stars">
+                  +{RARITY.legende.stars}
+                  <Piece /> 
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -294,6 +306,7 @@ export function nameOf(album: Album, people: Person[] | null, id: string): strin
   const [kind, target] = [id.slice(0, 1), id.slice(2)];
   if (kind === "a") return album.byId.get(target)?.short ?? target;
   if (kind === "m") return album.matchById.get(target)?.title ?? target;
+  if (kind === "x") return COLLECTORS.find((c) => c.id === id)?.short ?? target;
   const p = people?.find((x) => x.id === Number(target));
   return p?.name ?? `joueur n° ${target}`;
 }

@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LuArrowLeft, LuArrowRight, LuMaximize2, LuMinimize2, LuSettings2, LuX } from "react-icons/lu";
-import { RARITY, type CardRef } from "../cards";
+import { rarityLabel, type CardRef } from "../cards";
 import { setBook, useStore } from "../store";
 import { Carte } from "../ui/cards";
 import { click, crinkle, rustle, settle, slide } from "../sound";
@@ -398,7 +398,7 @@ export function Livre({ byId, onView }: { byId: Map<string, CardRef>; onView: (c
                     onPointerDown={live ? (e: PointerEvent) => press(e, card, { page: p, slot }) : undefined}
                     onContextMenu={(e: Event) => e.preventDefault()}
                   >
-                    <Carte card={card} count={own?.[0]} shiny={(own?.[3] ?? 0) > 0} size="sm" tilt={false} label={`${card.name}, carte ${RARITY[card.rarity].label}`} />
+                    <Carte card={card} count={own?.[0]} shiny={(own?.[3] ?? 0) > 0} size="sm" tilt={false} label={`${card.name}, carte ${rarityLabel(card)}`} />
                   </div>
                 ) : null}
                 <span className="pocket__glass" aria-hidden="true" />

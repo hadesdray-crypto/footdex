@@ -54,6 +54,7 @@ export function albumPages(album: Album, pools: Pools): AlbumPage[] {
   };
   const pages: AlbumPage[] = [];
   const special: Array<[string, string, string, string, CardRef[], string, string]> = [
+    ["collector", "Les collectors", "COLL", "Cartes uniques, très rares", pools.collector, "#14062b", "#ffd76a"],
     ["stars", "Les stars", "STARS", "Grandes fiches en activité", pools.stars, "#2a2208", "#ffd76a"],
     ["legendes", "Les légendes", "LÉG", "Carrières terminées", pools.legendes, "#2b2416", "#f3e2b8"],
     ["moments", "Les grands soirs", "SOIRS", "Matchs racontés", pools.moments, "#0c1a44", "#8af3ff"],

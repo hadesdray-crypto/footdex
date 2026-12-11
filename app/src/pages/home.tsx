@@ -113,13 +113,13 @@ export function Home({ album }: { album: Album }) {
         </div>
         <div className="hero__cards" aria-label="Cartes à la une">
           <div className="hero__card hero__card--left">
-            <Carte card={showcase[0]} shiny={shinyOf(showcase[0])} onClick={() => go(cardRoute(showcase[0]))} label={`${showcase[0].name}, ouvrir la fiche`} />
+            <Carte card={showcase[0]} shiny={shinyOf(showcase[0])} onClick={() => go(cardRoute(showcase[0])!)} label={`${showcase[0].name}, ouvrir la fiche`} />
           </div>
           <div className="hero__card hero__card--right">
-            <Carte card={showcase[1]} shiny={shinyOf(showcase[1])} onClick={() => go(cardRoute(showcase[1]))} label={`${showcase[1].name}, ouvrir la fiche`} />
+            <Carte card={showcase[1]} shiny={shinyOf(showcase[1])} onClick={() => go(cardRoute(showcase[1])!)} label={`${showcase[1].name}, ouvrir la fiche`} />
           </div>
           <div className="hero__card hero__card--center">
-            <Carte card={featuredCard} shiny={shinyOf(featuredCard)} onClick={() => go(cardRoute(featuredCard))} label={`La fiche du jour : ${featuredCard.name}`} />
+            <Carte card={featuredCard} shiny={shinyOf(featuredCard)} onClick={() => go(cardRoute(featuredCard)!)} label={`La fiche du jour : ${featuredCard.name}`} />
             <span className="hero__tag">La fiche du jour</span>
           </div>
         </div>

@@ -3,6 +3,16 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    date: "2026-12-11",
+    titre: "Nouvelle carte collector : l'anniversaire de Delphine",
+    type: "appli",
+    points: [
+      "Une carte collector unique, avec Arcane le chien, pour l'anniversaire de Delphine.",
+      "Elle peut sortir de n'importe quel paquet, mais seulement une fois sur 170 : bonne chance !",
+      "Elle se range dans le classeur, à la page « Les collectors ».",
+    ],
+  },
+  {
     date: "2026-12-10",
     titre: "École : anglais faisable sans voix anglaise",
     type: "appli",

@@ -173,7 +173,7 @@ export function Players({ album }: { album: Album }) {
       ) : (
         <div className="tiles">
           {results.slice(0, shown).map((e) => (
-            <Tile key={e.card.id} to={cardRoute(e.card)} card={e.card} owned={state.cards[e.card.id]?.[0]} starred={state.fav.includes(e.card.id)} />
+            <Tile key={e.card.id} to={cardRoute(e.card)!} card={e.card} owned={state.cards[e.card.id]?.[0]} starred={state.fav.includes(e.card.id)} />
           ))}
         </div>
       )}

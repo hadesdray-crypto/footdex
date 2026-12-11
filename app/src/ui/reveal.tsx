@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Piece } from "./Piece";
 import { createPortal } from "react-dom";
 import { LuFastForward, LuGift, LuX } from "react-icons/lu";
-import { CARDS_PER_CHEMIN, CHEMINS, RARITY, cheminOf, isBig, type Pulled } from "../cards";
+import { CARDS_PER_CHEMIN, CHEMINS, RARITY, cheminOf, isBig, type Pulled, rarityLabel } from "../cards";
 import { RARITY_COLORS, burst, rain, reducedMotion, sparkle, vibrate } from "../fx";
 import { go } from "../router";
 import { onCard, setBusy } from "../mascot/state";
@@ -40,7 +40,7 @@ function special(p: Pulled): boolean {
 
 /** Ce qu'on découvre au retournement : rare, ultra rare (éclat, légende, moment) ou ultra spéciale (brillante). */
 function tierOf(p: Pulled): "base" | "rare" | "ultra" | "brillante" {
-  if (p.shiny) return "brillante";
+  if (p.shiny || p.card.kind === "collector") return "brillante";
   const rank = RARITY[p.card.rarity].rank;
   return rank >= 2 ? "ultra" : rank >= 1 ? "rare" : "base";
 }
@@ -369,7 +369,7 @@ export function Reveal({ opening, onClose, onGift }: { opening: Opening; onClose
               <>
                 <p className="reveal__rarity">
                   {current.shiny ? "Brillante · " : ""}
-                  {r.label}
+                  {rarityLabel(current.card)}
                 </p>
                 <h2 className="reveal__name">{current.card.name}</h2>
                 <p className="reveal__sub">{current.card.sub}</p>
@@ -743,8 +743,10 @@ function Recap({ opening, onClose, onGift }: { opening: Opening; onClose: () => 
               size={pulled.length === 1 ? "md" : "sm"}
               tilt={false}
               onClick={() => {
+                const route = cardRoute(p.card);
+                if (!route) return;
                 onClose();
-                go(cardRoute(p.card));
+                go(route);
               }}
               label={`${p.card.name}, ouvrir la fiche`}
             />

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Piece } from "./Piece";
 import { createPortal } from "react-dom";
 import { LuArrowRight, LuHeart, LuX } from "react-icons/lu";
-import { GROUPS, RARITY, type CardRef, type Visual } from "../cards";
+import { GROUPS, RARITY, type CardRef, type Visual, rarityLabel } from "../cards";
 import { faceUrl, knownFace } from "../data";
 import { reducedMotion } from "../fx";
 import { go, type Route } from "../router";
@@ -144,13 +144,13 @@ export function Carte({ card, shiny, count, fresh, stars, flipped = true, back, 
   return (
     <div
       ref={ref}
-      className={cx("carte", `carte--${card.rarity}`, `carte--${size}`, shiny && "carte--shiny", !flipped && "carte--back", onClick && "carte--tap", moment && "carte--scene")}
+      className={cx("carte", `carte--${card.rarity}`, card.kind === "collector" && "carte--collector", `carte--${size}`, shiny && "carte--shiny", !flipped && "carte--back", onClick && "carte--tap", moment && "carte--scene")}
       style={{ "--rc": r.color }}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={onClick ? (e: KeyboardEvent) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onClick()) : undefined}
-      aria-label={label ?? (flipped ? `Carte ${r.label}${shiny ? " brillante" : ""} : ${card.name}` : "Carte face cachée")}
+      aria-label={label ?? (flipped ? `Carte ${card.kind === "collector" ? "Collector" : r.label}${shiny ? " brillante" : ""} : ${card.name}` : "Carte face cachée")}
     >
       <div className="carte__tilt">
         <div className="carte__flip">
@@ -173,7 +173,7 @@ export function Carte({ card, shiny, count, fresh, stars, flipped = true, back, 
                       <strong>{card.pos}</strong>
                     </span>
                   )}
-                  <span className="carte__badge">{shiny ? "Brillante" : r.label}</span>
+                  <span className="carte__badge">{shiny ? "Brillante" : card.kind === "collector" ? "Collector" : r.label}</span>
                 </div>
                 <div className="carte__info">
                   <p className="carte__meta">
@@ -219,7 +219,7 @@ export function Tile({ to, card, owned, shiny, starred }: { to: Route; card: Car
             <small>{card.pos}</small>
           </span>
         ) : null}
-        <span className="tile__rarity">{RARITY[card.rarity].label}</span>
+        <span className="tile__rarity">{rarityLabel(card)}</span>
       </span>
       <span className="tile__body">
         <span className="tile__name">{card.name}</span>
@@ -237,7 +237,8 @@ export function Tile({ to, card, owned, shiny, starred }: { to: Route; card: Car
   );
 }
 
-export function cardRoute(card: CardRef): Route {
+export function cardRoute(card: CardRef): Route | null {
+  if (card.kind === "collector") return null;
   if (card.kind === "album") return { page: "fiche", id: card.target };
   if (card.kind === "moment") return { page: "match", id: card.target };
   return { page: "jeu", id: Number(card.target) };
@@ -312,7 +313,7 @@ export function CardViewer({ card, onClose }: { card: CardRef; onClose: () => vo
         </div>
         <div className="viewer__text">
           <p className="viewer__rarity">
-            Carte {r.label}
+            Carte {rarityLabel(card)}
             {shiny ? " · Brillante" : ""} · {GROUPS[card.group].name}
           </p>
           <h2 className="viewer__name">{card.name}</h2>
@@ -327,16 +328,17 @@ export function CardViewer({ card, onClose }: { card: CardRef; onClose: () => vo
             <p className="viewer__own">Pas encore dans ton classeur.</p>
           )}
           <div className="viewer__actions">
-            <button
+            {card.kind === "collector" ? null : <button
               type="button"
               className="btn btn--gold"
               onClick={() => {
+                const route = cardRoute(card);
                 onClose();
-                go(cardRoute(card));
+                if (route) go(route);
               }}
             >
               Ouvrir la fiche <LuArrowRight aria-hidden="true" />
-            </button>
+            </button>}
             <button type="button" className={cx("btn", starred ? "btn--soft btn--on" : "btn--soft")} onClick={() => toggleFav(card.id)} aria-pressed={starred}>
               <LuHeart aria-hidden="true" /> {starred ? "Dans tes favoris" : "Mettre en favori"}
             </button>
