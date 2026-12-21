@@ -50,6 +50,32 @@ export function CoupeEmbleme({ id, className }: { id: string; className?: string
       </svg>
     );
   }
+  if (id === "intercontinentale") {
+    return (
+      <svg viewBox="0 0 120 120" className={cx("embleme", className)} aria-hidden="true">
+        <defs>
+          <radialGradient id="ic-terre" cx="38%" cy="32%" r="80%">
+            <stop offset="0" stopColor="#7dd3fc" />
+            <stop offset="0.6" stopColor="#1d4ed8" />
+            <stop offset="1" stopColor="#0b1f4d" />
+          </radialGradient>
+          <linearGradient id="ic-or" x1="0" x2="1">
+            <stop offset="0" stopColor="#8a5c12" />
+            <stop offset="0.45" stopColor="#ffe49a" />
+            <stop offset="1" stopColor="#a8761c" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="50" r="40" fill="url(#ic-terre)" stroke="#0b1f4d" strokeWidth="2" />
+        <ellipse cx="60" cy="50" rx="17" ry="40" fill="none" stroke="#bae6fd" strokeWidth="1.5" opacity="0.6" />
+        <path d="M20 50 H100 M27 30 H93 M27 70 H93" stroke="#bae6fd" strokeWidth="1.5" opacity="0.6" />
+        <path d="M44 28 C50 24 58 26 60 32 C62 38 54 40 50 44 C46 48 40 44 40 38 C40 34 41 31 44 28 Z M66 52 C72 50 80 54 80 60 C80 66 74 72 70 70 C66 68 64 60 66 52 Z" fill="#16a34a" opacity="0.75" />
+        <path d="M46 70 H74 V80 C74 90 68 96 60 96 C52 96 46 90 46 80 Z" fill="url(#ic-or)" stroke="#1d1405" strokeWidth="2" />
+        <path d="M46 74 H40 C40 82 44 86 48 87 M74 74 H80 C80 82 76 86 72 87" fill="none" stroke="#f6c453" strokeWidth="3" strokeLinecap="round" />
+        <rect x="56" y="96" width="8" height="6" fill="#a8761c" stroke="#1d1405" strokeWidth="1.5" />
+        <rect x="46" y="102" width="28" height="10" rx="3" fill="#3b2a0b" stroke="#f6c453" strokeWidth="2" />
+      </svg>
+    );
+  }
   if (id === "ballon") {
     return (
       <svg viewBox="0 0 120 120" className={cx("embleme", className)} aria-hidden="true">

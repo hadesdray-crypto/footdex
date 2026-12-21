@@ -48,7 +48,7 @@ declare module "react-icons/lu" {
     title?: string;
   }) => any;
   export const LuArrowLeft: Icon, LuArrowRight: Icon, LuBookMarked: Icon, LuBookOpen: Icon, LuCalendarDays: Icon, LuCheck: Icon,
-    LuChevronLeft: Icon, LuCompass: Icon, LuUserPlus: Icon, LuSparkles: Icon, LuGlobe: Icon, LuPlus: Icon, LuMinus: Icon, LuPlane: Icon, LuFlag: Icon, LuMessageCircle: Icon, LuSettings: Icon, LuSquare: Icon, LuSend: Icon, LuCircleCheck: Icon, LuCopy: Icon, LuDownload: Icon, LuRefreshCw: Icon, LuUpload: Icon, LuChevronRight: Icon, LuExternalLink: Icon, LuFastForward: Icon, LuFilm: Icon, LuGem: Icon,
+    LuChevronLeft: Icon, LuCompass: Icon, LuUserPlus: Icon, LuSparkles: Icon, LuGlobe: Icon, LuEarth: Icon, LuPlus: Icon, LuMinus: Icon, LuPlane: Icon, LuFlag: Icon, LuMessageCircle: Icon, LuSettings: Icon, LuSquare: Icon, LuSend: Icon, LuCircleCheck: Icon, LuCopy: Icon, LuDownload: Icon, LuRefreshCw: Icon, LuUpload: Icon, LuChevronRight: Icon, LuExternalLink: Icon, LuFastForward: Icon, LuFilm: Icon, LuGem: Icon,
     LuGift: Icon, LuGraduationCap: Icon, LuHeart: Icon, LuHouse: Icon, LuLayers: Icon, LuLibrary: Icon,
     LuLock: Icon, LuMusic: Icon, LuClapperboard: Icon, LuMenu: Icon, LuMessageSquareQuote: Icon, LuPackageOpen: Icon, LuPlay: Icon, LuQuote: Icon, LuGauge: Icon,
     LuRotateCcw: Icon, LuSearch: Icon, LuShieldCheck: Icon, LuShirt: Icon, LuSwatchBook: Icon, LuStar: Icon, LuStore: Icon,

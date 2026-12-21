@@ -3,6 +3,21 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    date: "2026-12-21",
+    titre: "Mise à jour du lundi : les nouvelles du foot",
+    type: "donnees",
+    points: [
+      "Coupe de France : les 32 scores des 32es de finale sont arrivés.",
+      "Le Paris SG a gagné 6 à 0, Marseille 5 à 0 et Lens 2 à 0. Strasbourg a gagné 8 à 0.",
+      "Toulouse, Angers et le Paris FC sont éliminés. Bayonne, un petit club, a battu Angers 3 à 0.",
+      "Le tirage des 16es est fait : le Paris SG ira à Concarneau, Marseille à Thaon, et Lens recevra Auxerre. Les matchs ont lieu les 9 et 10 janvier.",
+      "Deux matchs de plus au 7e tour de la Coupe de France : ceux de la Guadeloupe et de la Guyane.",
+      "Nouveau rayon dans les coupes : la Coupe intercontinentale. Le Paris SG l'a gagnée le 16 décembre en battant Mamelodi Sundowns 2 à 0.",
+      "1 nouveau score de Ligue 2 : Sochaux et Montpellier ont fait 0 à 0.",
+      "La Ligue 1 est en pause pour l'hiver. Aucun joueur n'a changé de club.",
+    ],
+  },
+  {
     date: "2026-12-14",
     titre: "Mise à jour du lundi : les nouvelles du foot",
     type: "donnees",
