@@ -3,6 +3,19 @@ export type Nouveaute = { date: string; titre: string; type: "appli" | "donnees"
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    date: "2026-12-28",
+    titre: "Mise à jour du lundi : les nouvelles du foot",
+    type: "donnees",
+    points: [
+      "Coupe de France : on connaît le jour et l'heure des 16 matchs des 16es de finale. Ils ont lieu du vendredi 8 au dimanche 10 janvier.",
+      "Le premier match est Endoume contre Lyon, le vendredi 8 janvier au soir.",
+      "Le Paris SG joue à Concarneau le samedi 9 janvier au soir. Marseille joue à Thaon le dimanche 10 janvier au soir.",
+      "Le Red Star voulait faire annuler sa défaite contre Clermont. La Fédération a dit non : Clermont reste qualifié et jouera contre Le Mans.",
+      "Pas de nouveau score cette semaine : la Ligue 1 et la Ligue 2 sont en pause pour l'hiver. Elles reprennent le 2 janvier.",
+      "Aucun joueur n'a changé de club.",
+    ],
+  },
+  {
     date: "2026-12-21",
     titre: "Mise à jour du lundi : les nouvelles du foot",
     type: "donnees",
